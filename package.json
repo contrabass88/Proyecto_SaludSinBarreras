@@ -1,0 +1,26 @@
+{
+  "name": "proyecto-salud-sin-barreras",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plataforma Salud sin Barreras - Deploy Vercel",
+  "scripts": {
+    "build": "cd backend && npm run build",
+    "start": "cd backend && npm start",
+    "dev": "cd backend && npm run dev"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "pdfkit": "^0.19.1",
+    "pg": "^8.11.5"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.12.7",
+    "@types/pdfkit": "^0.17.6",
+    "@types/pg": "^8.11.5",
+    "typescript": "^5.4.5"
+  }
+}
