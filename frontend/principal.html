@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Dashboard | Salud Sin Barreras</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#576a48",
+                        "surface-variant": "#e4e4cc",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#1b1d0e",
+                        "on-background": "#1b1d0e",
+                        "on-primary-container": "#f9ffeb",
+                        "on-tertiary": "#ffffff",
+                        "background": "#fbfbe2",
+                        "primary": "#4b6334",
+                        "primary-fixed": "#cfecb0",
+                        "surface-container-highest": "#e4e4cc",
+                        "surface-container-high": "#eaead1",
+                        "primary-container": "#637c4b",
+                        "surface-container": "#efefd7",
+                        "surface-bright": "#fbfbe2",
+                        "surface-container-low": "#f5f5dc",
+                        "secondary-fixed": "#d3eac0",
+                        "secondary": "#516443",
+                        "surface": "#fbfbe2",
+                        "secondary-container": "#d3eac0",
+                        "on-surface-variant": "#44483e",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c4c8ba",
+                        "outline": "#74796d"
+                    },
+                    fontFamily: {
+                        sans: ["Manrope", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-background font-sans text-on-surface min-h-full antialiased">
+
+    <!-- Overlay movil para cerrar sidebar -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/40 z-40 hidden lg:hidden transition-opacity"></div>
+
+    <!-- Sidebar Navegación -->
+    <aside id="sidebar" class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col pt-4 pb-6 shadow-lg lg:shadow-[0_1px_8px_rgba(0,0,0,0.04)] -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
+        <div class="px-6 mb-6 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <img alt="Salud Sin Barreras Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLuuFqYz0eeGD2lK_p-tVdnwXGGiChhguKfC7Ya40F-b98UpmQrsxxtu9SepiMsZQSJ5LyZYeo4FZdKy8f3zDOJYGmWdpSduXVy_vFA9ZWQiMFW174aNIwR1nsUbQvwiE8VulvypLbMG5igzEhLE-1uFnVxaCfBA3uxKPT6lFengrDJ40IVfNgOCT9gdar1ij_MP6w2DRsmMesXpAn4aVJ_Rv8CyL_sjvS0t5M4nR47GMZoK3znhlVE82RNa">
+                <span class="font-bold text-lg text-primary">Salud Sin Barreras</span>
+            </div>
+            <button id="close-sidebar-btn" class="lg:hidden text-on-surface-variant hover:text-on-surface p-1">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <nav class="flex-1 px-3 space-y-1">
+            <a aria-current="page" class="flex items-center px-4 py-3 rounded-xl transition-all bg-primary-container text-on-primary-container font-bold" href="#">
+                <span class="material-symbols-outlined mr-3">dashboard</span>Dashboard
+            </a>
+            <a class="flex items-center px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-medium" href="#">
+                <span class="material-symbols-outlined mr-3">settings</span>Settings
+            </a>
+        </nav>
+
+        <div class="px-4 pt-4 border-t border-outline-variant">
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container">
+                <img alt="Profile" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLu1DwRRWzlZZAwR9SE0dqPTylh_5CWK0OCOz37nSV2fCFC01V5mcuTCEyoSVK8rqxukxKgjn-6U3HW0SdAvQppUrMbiRLpBNIoDFGP45YAu8OKiZWOfqdcGB3_VE0ZUV5gVsEySh_vV8EZ-cqEOKwumN9SxeFfzOFNMzxadoXPesKjlTSOcqXinjkuWmVoZBhc231hqQdAfOMT1052sxTmKtT99XtVqcBb7v0eCfLxdNF3wcyVlK4z3rVj1">
+                <div class="flex flex-col overflow-hidden">
+                    <span id="user-name-display" class="text-xs font-bold text-on-surface truncate">Usuario</span>
+                    <span id="user-role-display" class="text-[11px] text-on-surface-variant truncate">Profesional</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="lg:pl-72 flex flex-col min-h-screen">
+        
+        <!-- Header -->
+        <header class="sticky top-0 left-0 right-0 h-16 sm:h-20 bg-surface/80 backdrop-blur-xl z-30 flex items-center justify-between px-4 sm:px-8 border-b border-outline-variant/30">
+            <div class="flex items-center gap-3">
+                <button id="open-sidebar-btn" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <div class="relative flex-1 max-w-md hidden sm:block">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+                    <input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-sm focus:outline-none focus:border-primary transition-all" placeholder="Search medical records..." type="text">
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1 sm:gap-2">
+                <button class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                <button class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors">
+                    <span class="material-symbols-outlined">help_outline</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Body -->
+        <main class="flex-1 p-4 sm:p-6 lg:p-8 space-y-6">
+            
+            <!-- Welcome Header -->
+            <header class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div class="space-y-1">
+                    <h1 class="font-extrabold text-2xl sm:text-3xl md:text-4xl text-on-surface">Bienvenido</h1>
+                    <p class="text-sm sm:text-base text-on-surface-variant max-w-xl">
+                        Aquí tiene el resumen de sus consultas y pacientes para el día de hoy. Todo está listo para comenzar.
+                    </p>
+                </div>
+                
+                <!-- Date/Time Card -->
+                <div class="flex items-center gap-3 bg-surface-container-low p-3 rounded-xl border border-outline-variant/30 self-start md:self-auto">
+                    <div class="text-right">
+                        <div id="fecha-real" class="text-xs sm:text-sm font-semibold text-on-surface">Cargando fecha...</div>
+                        <div id="hora-real" class="text-xs text-on-surface-variant">--:--</div>
+                    </div>
+                    <div class="h-8 w-[1px] bg-outline-variant/50 mx-1"></div>
+                    <span class="material-symbols-outlined text-primary text-2xl sm:text-3xl">calendar_today</span>
+                </div>
+            </header>
+
+            <!-- Filter Bar Section -->
+            <section class="bg-surface-container-low p-4 sm:p-6 rounded-2xl shadow-sm border border-outline-variant/30">
+                <form id="form-filtros" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
+                    
+                    <!-- Date Range -->
+                    <div class="sm:col-span-2 lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="flex flex-col space-y-1">
+                            <label class="text-xs font-medium text-on-surface-variant ml-1">Desde</label>
+                            <div class="relative cursor-pointer" onclick="document.getElementById('fecha-desde').showPicker?.()">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-primary text-base pointer-events-none">calendar_month</span>
+                                <input id="fecha-desde" class="w-full pl-9 pr-3 py-2 bg-background border border-outline-variant rounded-xl text-sm focus:outline-none focus:border-primary transition-all text-on-surface cursor-pointer" type="date" value="2026-07-01">
+                            </div>
+                        </div>
+                        <div class="flex flex-col space-y-1">
+                            <label class="text-xs font-medium text-on-surface-variant ml-1">Hasta</label>
+                            <div class="relative cursor-pointer" onclick="document.getElementById('fecha-hasta').showPicker?.()">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-primary text-base pointer-events-none">calendar_month</span>
+                                <input id="fecha-hasta" class="w-full pl-9 pr-3 py-2 bg-background border border-outline-variant rounded-xl text-sm focus:outline-none focus:border-primary transition-all text-on-surface cursor-pointer" type="date" value="2026-07-31">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Centro de Salud Dropdown -->
+                    <div class="sm:col-span-1 lg:col-span-3 flex flex-col space-y-1">
+                        <label class="text-xs font-medium text-on-surface-variant ml-1">Centro de Salud</label>
+                        <div class="relative">
+                            <select id="select-centro" class="w-full pl-3 pr-8 py-2 bg-background border border-outline-variant rounded-xl text-sm appearance-none focus:outline-none focus:border-primary transition-all text-on-surface">
+                                <option value="">Todos los centros</option>
+                            </select>
+                            <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+                        </div>
+                    </div>
+
+                    <!-- Profesional Dropdown -->
+                    <div class="sm:col-span-1 lg:col-span-3 flex flex-col space-y-1">
+                        <label class="text-xs font-medium text-on-surface-variant ml-1">Profesional</label>
+                        <div class="relative">
+                            <select id="select-profesional" class="w-full pl-3 pr-8 py-2 bg-background border border-outline-variant rounded-xl text-sm appearance-none focus:outline-none focus:border-primary transition-all text-on-surface">
+                                <option value="">Todos los profesionales</option>
+                            </select>
+                            <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+                        </div>
+                    </div>
+
+                    <!-- Filter Button & PDF -->
+                    <div class="sm:col-span-2 lg:col-span-2 flex gap-2">
+                        <button id="btn-filtrar" type="submit" class="flex-1 bg-primary text-on-primary font-bold py-2.5 px-3 rounded-xl hover:bg-primary-container hover:text-on-primary-container active:scale-[0.99] transition-all flex items-center justify-center gap-1.5 text-xs sm:text-sm">
+                            <span class="material-symbols-outlined text-base">auto_awesome</span>
+                            <span>Generar</span>
+                        </button>
+                        <button id="btn-pdf" type="button" title="Descargar PDF" class="bg-surface-container-high text-primary font-bold py-2.5 px-3 rounded-xl hover:bg-primary hover:text-on-primary active:scale-[0.99] transition-all flex items-center justify-center gap-1 text-xs">
+                            <span class="material-symbols-outlined text-base">picture_as_pdf</span>
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- Sección de Análisis IA -->
+            <section id="section-ia" class="hidden bg-surface-container-low p-6 sm:p-8 rounded-2xl shadow-sm border border-outline-variant/30 space-y-4">
+                <div class="flex items-center justify-between border-b border-outline-variant/40 pb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 bg-primary/10 rounded-xl text-primary">
+                            <span class="material-symbols-outlined text-2xl">psychology</span>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-on-surface">Análisis Inteligente con IA</h2>
+                            <p class="text-xs text-on-surface-variant">Resumen ejecutivo generado automáticamente por el modelo de IA</p>
+                        </div>
+                    </div>
+                    <span id="badge-total" class="px-3 py-1 bg-primary-container text-on-primary-container font-bold rounded-full text-xs">0 atenciones</span>
+                </div>
+                <div id="content-ia" class="prose prose-sm max-w-none text-on-surface-variant leading-relaxed space-y-3">
+                    <!-- Contenido IA dinámico -->
+                </div>
+            </section>
+
+            <!-- Sección de Tabla de Atenciones -->
+            <section id="section-tabla" class="hidden bg-surface-container-low p-6 rounded-2xl shadow-sm border border-outline-variant/30 space-y-4">
+                <h3 class="text-lg font-bold text-on-surface">Detalle de Atenciones Médicas</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm border-collapse">
+                        <thead>
+                            <tr class="border-b border-outline-variant bg-surface-container/50 text-xs font-bold text-on-surface-variant uppercase">
+                                <th class="p-3">Fecha</th>
+                                <th class="p-3">Paciente</th>
+                                <th class="p-3">Centro</th>
+                                <th class="p-3">Médico</th>
+                                <th class="p-3">Motivo</th>
+                                <th class="p-3">Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-body" class="divide-y divide-outline-variant/30">
+                            <!-- Filas dinámicas -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Reloj en tiempo real
+        function actualizarFechaHora() {
+            const ahora = new Date();
+
+            const opcionesFecha = { weekday: 'long', day: 'numeric', month: 'long' };
+            let fechaTexto = ahora.toLocaleDateString('es-ES', opcionesFecha);
+            fechaTexto = fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(1);
+
+            const opcionesHora = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+            const horaTexto = ahora.toLocaleTimeString('es-AR', opcionesHora);
+
+            const elFecha = document.getElementById('fecha-real');
+            const elHora = document.getElementById('hora-real');
+            if(elFecha) elFecha.textContent = fechaTexto;
+            if(elHora) elHora.textContent = horaTexto;
+        }
+
+        actualizarFechaHora();
+        setInterval(actualizarFechaHora, 1000);
+
+        // Sidebar responsivo (Abrir/Cerrar en móvil)
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        const openBtn = document.getElementById('open-sidebar-btn');
+        const closeBtn = document.getElementById('close-sidebar-btn');
+
+        function openSidebar() {
+            sidebar.classList.remove('-translate-x-full');
+            overlay.classList.remove('hidden');
+        }
+
+        function closeSidebar() {
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        }
+
+        if(openBtn) openBtn.addEventListener('click', openSidebar);
+        if(closeBtn) closeBtn.addEventListener('click', closeSidebar);
+        if(overlay) overlay.addEventListener('click', closeSidebar);
+
+        // Micro-interacciones en Inputs
+        document.querySelectorAll('input, select').forEach(el => {
+            el.addEventListener('focus', () => {
+                el.parentElement.classList.add('scale-[1.01]');
+            });
+            el.addEventListener('blur', () => {
+                el.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+
+        // Cargar datos de usuario activo desde localStorage
+        try {
+            const rawUser = localStorage.getItem('usuario');
+            if (rawUser) {
+                const u = JSON.parse(rawUser);
+                const nameEl = document.getElementById('user-name-display');
+                const roleEl = document.getElementById('user-role-display');
+                if (nameEl) nameEl.textContent = u.nombre || 'Usuario';
+                if (roleEl) roleEl.textContent = u.rol_nombre || 'Profesional de salud';
+            }
+        } catch (e) {
+            console.error('Error al cargar datos del usuario activo:', e);
+        }
+
+        // ==========================================
+        // Lógica de Filtros y Reportes con Backend / IA
+        // ==========================================
+
+        const selectCentro = document.getElementById('select-centro');
+        const selectProfesional = document.getElementById('select-profesional');
+        const formFiltros = document.getElementById('form-filtros');
+        const sectionIA = document.getElementById('section-ia');
+        const contentIA = document.getElementById('content-ia');
+        const badgeTotal = document.getElementById('badge-total');
+        const sectionTabla = document.getElementById('section-tabla');
+        const tablaBody = document.getElementById('tabla-body');
+        const btnFiltrar = document.getElementById('btn-filtrar');
+        const btnPDF = document.getElementById('btn-pdf');
+
+        // Cargar selectores dinámicos al iniciar la página
+        async function cargarFiltrosIniciales() {
+            try {
+                // 1. Cargar Centros
+                const resCentros = await fetch('/api/filtros/centros');
+                const dataCentros = await resCentros.json();
+                if (dataCentros.centros) {
+                    dataCentros.centros.forEach(c => {
+                        const opt = document.createElement('option');
+                        opt.value = c.id;
+                        opt.textContent = `${c.nombre} (${c.tipo})`;
+                        selectCentro.appendChild(opt);
+                    });
+                }
+
+                // 2. Cargar Profesionales
+                const resProf = await fetch('/api/filtros/profesionales');
+                const dataProf = await resProf.json();
+                if (dataProf.profesionales) {
+                    dataProf.profesionales.forEach(p => {
+                        const opt = document.createElement('option');
+                        opt.value = p.id;
+                        opt.textContent = `${p.nombre} - ${p.especialidad}`;
+                        selectProfesional.appendChild(opt);
+                    });
+                }
+            } catch (err) {
+                console.error('Error al cargar filtros:', err);
+            }
+        }
+
+        cargarFiltrosIniciales();
+
+        // Convertir Markdown completo a HTML (Títulos, Tablas, Listas, Negrita, Separadores)
+        function renderMarkdownHTML(md) {
+            if (!md) return '';
+
+            // Limpiar emojis residuales y artefactos de control
+            let text = md
+                .replace(/[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{FE00}-\u{FE0F}\u{1FA00}-\u{1FA6F}\u{1FA70}-\u{1FAFF}]/gu, '')
+                .replace(/[\u0007\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
+                .replace(/\?\s*vs\s*\?/g, ' vs ')
+                .replace(/\?\s*%/g, '%')
+                .replace(/<br\s*\/?>/gi, ' ');
+
+            const lines = text.split('\n');
+            let html = [];
+            let inTable = false;
+            let tableRows = [];
+
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+                const trimmed = line.trim();
+
+                // Fila de tabla Markdown (| col 1 | col 2 |)
+                if (/^\|/.test(trimmed) && /\|$/.test(trimmed)) {
+                    // Ignorar la línea separadora de header |---|---|
+                    if (/^\|[\s-:|]+\|$/.test(trimmed)) continue;
+
+                    const cols = trimmed.split('|').filter(c => c.trim() !== '').map(c => c.trim());
+                    
+                    if (!inTable) {
+                        inTable = true;
+                        tableRows = [];
+                        // La primera fila es el header
+                        const headerCols = cols.map(c => `<th class="p-2.5 bg-primary/10 font-bold text-primary text-xs uppercase border-b border-outline-variant/30">${c.replace(/\*\*/g, '')}</th>`).join('');
+                        tableRows.push(`<thead><tr>${headerCols}</tr></thead>`);
+                    } else {
+                        // Fila de datos
+                        const dataCols = cols.map(c => {
+                            let cellText = c.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                            return `<td class="p-2.5 border-b border-outline-variant/20 text-xs text-on-surface-variant">${cellText}</td>`;
+                        }).join('');
+                        tableRows.push(`<tr class="hover:bg-surface-container/50 transition-colors">${dataCols}</tr>`);
+                    }
+                    continue;
+                }
+
+                // Si terminó la tabla
+                if (inTable) {
+                    inTable = false;
+                    html.push(`<div class="overflow-x-auto my-3 rounded-xl border border-outline-variant/30 bg-surface-container-low"><table class="w-full text-left border-collapse">${tableRows.join('')}</table></div>`);
+                    tableRows = [];
+                }
+
+                if (!trimmed) {
+                    html.push('<div class="h-2"></div>');
+                    continue;
+                }
+
+                // Separador horizontal (---)
+                if (/^[-*_]{3,}$/.test(trimmed)) {
+                    html.push('<hr class="my-4 border-outline-variant/30">');
+                    continue;
+                }
+
+                // Encabezados ##
+                if (/^##\s+/.test(trimmed)) {
+                    const hText = trimmed.replace(/^##\s+/, '').replace(/\*\*/g, '');
+                    html.push(`<h2 class="text-base sm:text-lg font-bold text-primary mt-4 mb-2 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary inline-block"></span>${hText}</h2>`);
+                    continue;
+                }
+
+                // Encabezados ###
+                if (/^###\s+/.test(trimmed)) {
+                    const hText = trimmed.replace(/^###\s+/, '').replace(/\*\*/g, '');
+                    html.push(`<h3 class="text-sm sm:text-base font-bold text-on-surface mt-3 mb-1">${hText}</h3>`);
+                    continue;
+                }
+
+                // Encabezados #
+                if (/^#\s+/.test(trimmed)) {
+                    const hText = trimmed.replace(/^#\s+/, '').replace(/\*\*/g, '');
+                    html.push(`<h1 class="text-lg sm:text-xl font-extrabold text-primary mt-4 mb-2">${hText}</h1>`);
+                    continue;
+                }
+
+                // Listas numeradas (1. texto)
+                if (/^\d+\.\s+/.test(trimmed)) {
+                    const itemText = trimmed.replace(/^\d+\.\s+/, '').replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-on-surface">$1</strong>');
+                    const num = trimmed.match(/^(\d+)\./)?.[1] || '1';
+                    html.push(`<div class="flex items-start gap-2 my-1 text-xs sm:text-sm text-on-surface-variant"><span class="font-bold text-primary min-w-[18px]">${num}.</span><div>${itemText}</div></div>`);
+                    continue;
+                }
+
+                // Listas con viñetas (- texto o * texto)
+                if (/^[-*•]\s+/.test(trimmed)) {
+                    const itemText = trimmed.replace(/^[-*•]\s+/, '').replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-on-surface">$1</strong>');
+                    html.push(`<div class="flex items-start gap-2 my-1 text-xs sm:text-sm text-on-surface-variant"><span class="text-primary font-bold">•</span><div>${itemText}</div></div>`);
+                    continue;
+                }
+
+                // Parrafo normal con negritas inline
+                let parsedText = trimmed.replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-on-surface">$1</strong>');
+                html.push(`<p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed my-1">${parsedText}</p>`);
+            }
+
+            if (inTable) {
+                html.push(`<div class="overflow-x-auto my-3 rounded-xl border border-outline-variant/30 bg-surface-container-low"><table class="w-full text-left border-collapse">${tableRows.join('')}</table></div>`);
+            }
+
+            return html.join('');
+        }
+
+        // Obtener payload de filtros
+        function getFiltrosPayload(formato = 'json') {
+            const fechaDesde = document.getElementById('fecha-desde').value;
+            const fechaHasta = document.getElementById('fecha-hasta').value;
+            const centroId = selectCentro.value;
+            const profesionalId = selectProfesional.value;
+
+            const body = {
+                fecha_desde: fechaDesde,
+                fecha_hasta: fechaHasta,
+                formato
+            };
+
+            if (centroId) body.centro_salud_id = centroId;
+            if (profesionalId) body.profesional_id = profesionalId;
+
+            return body;
+        }
+
+        // Generar Reporte JSON e IA
+        formFiltros.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            btnFiltrar.innerHTML = '<span class="animate-spin material-symbols-outlined text-base">progress_activity</span> Generando...';
+            btnFiltrar.disabled = true;
+
+            try {
+                const res = await fetch('/api/reportes/generar', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(getFiltrosPayload('json'))
+                });
+
+                const data = await res.json();
+
+                if (!res.ok) {
+                    throw new Error(data.error || 'Error al generar reporte');
+                }
+
+                const rep = data.reporte;
+
+                // Renderizar IA
+                badgeTotal.textContent = `${rep.total_atenciones} atenciones`;
+                contentIA.innerHTML = renderMarkdownHTML(rep.resumen_ia);
+                sectionIA.classList.remove('hidden');
+
+                // Renderizar Tabla
+                tablaBody.innerHTML = '';
+                rep.datos.forEach(atencion => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-surface-container transition-colors';
+
+                    const fechaStr = new Date(atencion.fecha_hora).toLocaleDateString('es-AR');
+                    const badgeState = atencion.estado === 'cerrada' 
+                        ? '<span class="px-2 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-800 font-semibold">Cerrada</span>'
+                        : '<span class="px-2 py-0.5 rounded-full text-xs bg-amber-100 text-amber-800 font-semibold">Abierta</span>';
+
+                    tr.innerHTML = `
+                        <td class="p-3 font-medium text-on-surface">${fechaStr}</td>
+                        <td class="p-3">${atencion.paciente_nombre} <span class="text-xs text-on-surface-variant">(DNI: ${atencion.paciente_dni})</span></td>
+                        <td class="p-3">${atencion.centro_nombre}</td>
+                        <td class="p-3">${atencion.profesional_nombre}</td>
+                        <td class="p-3">${atencion.motivo_consulta}</td>
+                        <td class="p-3">${badgeState}</td>
+                    `;
+                    tablaBody.appendChild(tr);
+                });
+                sectionTabla.classList.remove('hidden');
+
+            } catch (err) {
+                console.error(err);
+                alert(err.message);
+            } finally {
+                btnFiltrar.innerHTML = '<span class="material-symbols-outlined text-base">auto_awesome</span> <span>Generar</span>';
+                btnFiltrar.disabled = false;
+            }
+        });
+
+        // Descargar PDF
+        btnPDF.addEventListener('click', async () => {
+            btnPDF.innerHTML = '<span class="animate-spin material-symbols-outlined text-base">progress_activity</span>';
+            btnPDF.disabled = true;
+
+            try {
+                const res = await fetch('/api/reportes/generar', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(getFiltrosPayload('pdf'))
+                });
+
+                if (!res.ok) {
+                    throw new Error('Error al descargar PDF');
+                }
+
+                const blob = await res.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'reporte_atenciones.pdf';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+            } catch (err) {
+                console.error(err);
+                alert('No se pudo descargar el PDF');
+            } finally {
+                btnPDF.innerHTML = '<span class="material-symbols-outlined text-base">picture_as_pdf</span>';
+                btnPDF.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+{
+	"info": {
+		"_postman_id": "hakia-grupo-10-collection",
+		"name": "HackIAthon Grupo 10 - API",
+		"description": "Colección de Postman para testear los endpoints de la API del Grupo 10 - HackIAthon Devlights 2026.\n\nServidor por defecto: http://localhost:3001",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3001",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Health Check",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": ["{{base_url}}"],
+							"path": ["health"]
+						},
+						"description": "Verifica que el servidor esté corriendo correctamente. Retorna status 'ok' y timestamp."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Filtros",
+			"item": [
+				{
+					"name": "Obtener Centros de Salud",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/filtros/centros",
+							"host": ["{{base_url}}"],
+							"path": ["api", "filtros", "centros"]
+						},
+						"description": "Obtiene la lista de centros de salud activos. Retorna: id, nombre, tipo, jurisdiccion."
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener Profesionales (sin filtro)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/filtros/profesionales",
+							"host": ["{{base_url}}"],
+							"path": ["api", "filtros", "profesionales"]
+						},
+						"description": "Obtiene todos los profesionales activos. Retorna: id, nombre, profesion, especialidad, centro_salud_id."
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener Profesionales (por centro)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/filtros/profesionales?centro_salud_id=11111111-1111-4111-8111-111111111111",
+							"host": ["{{base_url}}"],
+							"path": ["api", "filtros", "profesionales"],
+							"query": [
+								{
+									"key": "centro_salud_id",
+									"value": "11111111-1111-4111-8111-111111111111",
+									"description": "UUID del centro de salud para filtrar profesionales"
+								}
+							]
+						},
+						"description": "Obtiene profesionales activos filtrados por centro de salud específico."
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener Motivos de Consulta",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/filtros/motivos",
+							"host": ["{{base_url}}"],
+							"path": ["api", "filtros", "motivos"]
+						},
+						"description": "Obtiene la lista de motivos de consulta únicos registrados en las atenciones."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Reportes",
+			"item": [
+				{
+					"name": "Generar Reporte (JSON)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"fecha_desde\": \"2026-07-01\",\n  \"fecha_hasta\": \"2026-07-31\",\n  \"formato\": \"json\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/reportes/generar",
+							"host": ["{{base_url}}"],
+							"path": ["api", "reportes", "generar"]
+						},
+						"description": "Genera un reporte de atenciones médicas en formato JSON. Incluye análisis generado por IA.\n\nFiltros disponibles en el body:\n- fecha_desde (string): Fecha inicio\n- fecha_hasta (string): Fecha fin\n- formato (string): 'json' o 'pdf'\n- centro_salud_id (number, opcional)\n- profesional_id (number, opcional)\n- motivo_consulta (string, opcional)"
+					},
+					"response": []
+				},
+				{
+					"name": "Generar Reporte (PDF)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"fecha_desde\": \"2026-07-01\",\n  \"fecha_hasta\": \"2026-07-31\",\n  \"formato\": \"pdf\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/reportes/generar",
+							"host": ["{{base_url}}"],
+							"path": ["api", "reportes", "generar"]
+						},
+						"description": "Genera un reporte de atenciones médicas en formato PDF descargable. Incluye análisis con IA."
+					},
+					"response": []
+				},
+				{
+					"name": "Generar Reporte (con todos los filtros)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"fecha_desde\": \"2026-07-01\",\n  \"fecha_hasta\": \"2026-07-31\",\n  \"centro_salud_id\": \"11111111-1111-4111-8111-111111111111\",\n  \"profesional_id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1\",\n  \"motivo_consulta\": \"Fiebre\",\n  \"formato\": \"json\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/reportes/generar",
+							"host": ["{{base_url}}"],
+							"path": ["api", "reportes", "generar"]
+						},
+						"description": "Genera un reporte aplicando todos los filtros disponibles: centro de salud, profesional, motivo de consulta y rango de fechas."
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
